@@ -1,0 +1,23 @@
+name:cd
+on:
+workflow_run:
+workflows:["ci"]
+types:[completed]
+branches:[main,master]
+permissions:
+contents:read
+pages:write
+id-token:write
+jobs:
+deployer:
+if:>
+github.event.workflow_run.conclusion=='success'&&github.event.workflow_run.event=='push'
+runs-on:ubuntu-latest environment:
+name:github-pagessteps:
+-name:Recupere le code valide par la ciuses:actions/checkout@v4with:
+ref${{github.event.workflow_run.head_sha}}
+-uses:actions/configure-pages@v5
+-uses:actions/upload-pages-artifact@v3
+with:
+path:.
+-uses:action/deploy-pages@v4

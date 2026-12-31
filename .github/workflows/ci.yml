@@ -1,0 +1,19 @@
+name:ci
+on:
+push:
+branches:[main,master]
+pull_request:
+branches:[main,master]
+jobs:
+verifier:
+euns-on:ubuntu-latest
+steps:
+-name:Recupere le code
+uses:actions/checkout@v4
+-name:verifier que les 3 fichers existent
+run:|
+test-f index.htnl
+test -f style.css
+test -f scripr.jobs-name:valider le html
+run:npx_yes html-validate index.html-name:verifer la syntaxe de javascript
+run:node_check script.js
